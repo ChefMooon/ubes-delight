@@ -88,7 +88,7 @@ public class LargeLeafFeastBlock extends BaseLeafFeastBlock {
     public boolean addItemFromDispenser(ItemStack itemStack, ServerLevel level, BlockPos pos, BlockState state) {
         int servings = state.getValue(SERVINGS);
 
-        if (servings < MAX_SERVINGS) {
+        if (servings < MAX_SERVINGS && itemStack.is(servingItem.get())) {
             level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3);
             playAddSound(level, pos);
             return true;

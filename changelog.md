@@ -7,17 +7,8 @@ NeoForge, and Fabric
 
 ***
 
-### Added
-
-- uk_ua translations (Thank you, Ch1sho!)
-
-### Changed
-
-- [1.20.1 Fabric] Minimum Farmer's Delight Refabricated version is now 1.20.1-2.5.0
-
 ### Fixed
 
-- Baking Mat can now be properly used by tools in the c:rolling_pins tag (Thank you, aerhazu for opening the bug report!)
-- [1.20.1 Fabric] Fixed consumable item effect tooltip duplication
+- Dispensers can no longer add the wrong food to a Lumpia Feast, which turned it into Lumpia
 
 [Detailed Changelog](https://chefmooon.github.io/ubesdelight/changelog)
