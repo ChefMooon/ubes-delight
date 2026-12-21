@@ -5,7 +5,7 @@ import chefmooon.ubesdelight.common.utility.TextUtils;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import org.jetbrains.annotations.Nullable;
 
 public class UDCrateEnabledCondition implements ResourceCondition {
@@ -13,7 +13,7 @@ public class UDCrateEnabledCondition implements ResourceCondition {
     public static final ResourceConditionType<UDCrateEnabledCondition> TYPE = ResourceConditionType.create(TextUtils.res("ud_crates_enabled"), CODEC);
 
     @Override
-    public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfoLookup) {
+    public boolean test(HolderGetter.@Nullable Provider registryInfo) {
         return Configuration.isEnableUDCropCrates();
     }
 

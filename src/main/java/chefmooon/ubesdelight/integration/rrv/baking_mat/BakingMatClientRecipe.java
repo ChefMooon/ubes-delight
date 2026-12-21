@@ -2,15 +2,16 @@ package chefmooon.ubesdelight.integration.rrv.baking_mat;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotBuilder;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import chefmooon.ubesdelight.common.block.entity.BakingMatBlockEntity;
 import chefmooon.ubesdelight.common.crafting.ingredient.ChanceResult;
 import chefmooon.ubesdelight.common.utility.TextUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -56,38 +57,59 @@ public class BakingMatClientRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public Identifier getId() {
-        return id;
+    public void addSlots(SlotPlacementDefinition slotPlacementDefinition) {
+        // Slots -> 0-8: Inputs, 9: Tool, 10-13: Mandatory Outputs, 14-17: Chance Outputs, 18-22: Process Stages
+
+        // Input
+        for (int y = 0; y < 3; y++) {
+            for (int x = 0; x < 3; x++) {
+                SlotBuilder slot = slotPlacementDefinition.addItemSlot(9 + x * 18, 7 + y * 18);
+                int inputIndex = x + y * 3;
+                if (inputIndex < inputs.size()) {
+                    slot.bindSlot(inputs.get(inputIndex)).bindOptionalSlot(BakingMatSlotRenderer.DEFAULT);
+                }
+            }
+        }
+
+        // Tool
+        slotPlacementDefinition.addItemSlot(65, 16).bindSlot(toolInput).bindOptionalSlot(BakingMatSlotRenderer.DEFAULT);
+
+        // Mandatory Outputs
+        for (int i = 0; i < mandatoryOutputs.size() && i < BakingMatBlockEntity.MAX_RESULTS; i++) {
+            slotPlacementDefinition.addItemSlot(91 + i * 19, 24).bindSlot(mandatoryOutputs.get(i)).bindOptionalSlot(BakingMatSlotRenderer.DEFAULT);
+        }
+
+        // Chance Outputs
+        for (int i = 0; i < chanceOutputs.size() && i < BakingMatBlockEntity.MAX_RESULTS; i++) {
+            SlotContent content = (SlotContent) chanceOutputs.keySet().toArray()[i];
+            var slot = slotPlacementDefinition.addItemSlot(91 + i * 19, 43).bindSlot(content);
+            var chance = chanceOutputs.get(content);
+            if (chance != null && chance != 1.0) {
+                slot.bindOptionalSlot(BakingMatSlotRenderer.CHANCE);
+                slot.addAdditionalStackModifier((stack, tooltip) -> {
+                    tooltip.add(TextUtils.getTranslatable("rei.chance", chance < 0.01 ? "<1" : (int) (chance * 100)));
+                });
+            } else {
+                slot.bindOptionalSlot(BakingMatSlotRenderer.DEFAULT);
+            }
+        }
+
+        // Process Stages
+        for (int i = 0; i < processStages.size() && i < BakingMatBlockEntity.MAX_PROCESSING_STAGES; i++) {
+            slotPlacementDefinition.addItemSlot(18 + i * 19, 62).bindSlot(processStages.get(i)).bindOptionalSlot(BakingMatSlotRenderer.DEFAULT);
+        }
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        // Slots -> 0-8: Inputs, 9: Tool, 10-13: Mandatory Outputs, 14-17: Chance Outputs, 18-22: Process Stages
-        for (int i = 0; i < inputs.size() && i < BakingMatBlockEntity.MAX_INGREDIENTS; i++) {
-            slotFillContext.bindOptionalSlot(i, inputs.get(i), BakingMatSlotRenderer.DEFAULT);
-        }
-
-        slotFillContext.bindOptionalSlot(9, toolInput, BakingMatSlotRenderer.DEFAULT);
-
-        for (int i = 0; i < mandatoryOutputs.size() && i < BakingMatBlockEntity.MAX_RESULTS; i++) {
-            slotFillContext.bindOptionalSlot(10 + i, mandatoryOutputs.get(i), BakingMatSlotRenderer.DEFAULT);
-        }
-
-        for (int i = 0; i < chanceOutputs.size() && i < BakingMatBlockEntity.MAX_RESULTS; i++) {
-            SlotContent content = (SlotContent) chanceOutputs.keySet().toArray()[i];
-            slotFillContext.bindOptionalSlot(14 + i, content, BakingMatSlotRenderer.CHANCE);
-        }
-
-        for (int i = 0; i < processStages.size() && i < BakingMatBlockEntity.MAX_PROCESSING_STAGES; i++) {
-            slotFillContext.bindOptionalSlot(18 + i, processStages.get(i), BakingMatSlotRenderer.DEFAULT);
-        }
+    public Identifier getId() {
+        return id;
     }
 
     public interface BakingMatSlotRenderer {
         Identifier TEXTURE = TextUtils.res("textures/gui/emi/baking_mat.png");
 
-        RecipeViewMenu.OptionalSlotRenderer DEFAULT = (guiGraphics, mouseX, mouseY, partialTicks) -> guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, 0, 80, 18 ,18, 256, 256);
-        RecipeViewMenu.OptionalSlotRenderer CHANCE = (guiGraphics, mouseX, mouseY, partialTicks) -> guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, 18, 80, 18 ,18, 256, 256);
+        RecipeViewMenu.OptionalSlotRenderer DEFAULT = (guiGraphics, mouseX, mouseY, partialTicks) -> guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, 0, 0, 0, 80, 18 ,18, 256, 256);
+        RecipeViewMenu.OptionalSlotRenderer CHANCE = (guiGraphics, mouseX, mouseY, partialTicks) -> guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, 0, 0, 18, 80, 18 ,18, 256, 256);
 
         void render(GuiGraphicsExtractor var1, int var2, int var3, float var4);
     }

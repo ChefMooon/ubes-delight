@@ -29,10 +29,9 @@ public class UbesDelight implements ModInitializer {
         UbesDelightRecipeTypes.register();
         UbesDelightRecipeSerializers.register();
         UbesDelightRecipeBookCategories.register();
+        UDDispenseBehaviors.register();
 
         CommonSetup.init();
-
-        UbesDelightRecipeBookCategories.register();
 
         UbesDelightBiomeModifiers.init();
 

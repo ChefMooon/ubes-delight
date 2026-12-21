@@ -76,7 +76,7 @@ public class LargeLeafFeastBlock extends BaseLeafFeastBlock {
         if (servings < MAX_SERVINGS) {
             ItemStack heldItem = player.getItemInHand(hand);
             if (heldItem.is(servingItem.get())) {
-                level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3);
+                if (!level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3)) return InteractionResult.FAIL;
                 if (!player.getAbilities().instabuild) heldItem.split(1);
 
                 playAddSound(level, pos);
@@ -92,7 +92,7 @@ public class LargeLeafFeastBlock extends BaseLeafFeastBlock {
         int servings = state.getValue(SERVINGS);
 
         if (servings < MAX_SERVINGS && itemStack.is(servingItem.get())) {
-            level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3);
+            if (!level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3)) return false;
             playAddSound(level, pos);
             return true;
         }
@@ -104,7 +104,7 @@ public class LargeLeafFeastBlock extends BaseLeafFeastBlock {
         ItemStack itemStack = new ItemStack(servingItem.get());
 
         if (servings > 1) {
-            level.setBlock(pos, state.setValue(SERVINGS, servings - 1), 3);
+            if (!level.setBlock(pos, state.setValue(SERVINGS, servings - 1), 3)) return InteractionResult.FAIL;
             playRemoveSound(level, pos);
             if (!player.isCreative()) {
                 if (player.isShiftKeyDown() && (player.getFoodData().needsFood() || Objects.requireNonNull(itemStack.get(DataComponents.FOOD)).canAlwaysEat())) {
@@ -118,7 +118,7 @@ public class LargeLeafFeastBlock extends BaseLeafFeastBlock {
             return InteractionResult.SUCCESS;
         } else if (servings == 1) {
             Block block = UbesDelightBlocks.LEAF_FEAST.get();
-            level.setBlock(pos, getTransformState(block, state), 3);
+            if (!level.setBlock(pos, getTransformState(block, state), 3)) return InteractionResult.FAIL;
             level.updateNeighbourForOutputSignal(pos, block);
             playRemoveSound(level, pos);
             if (!player.isCreative()) {

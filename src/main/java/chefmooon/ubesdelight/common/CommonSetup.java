@@ -1,9 +1,6 @@
 package chefmooon.ubesdelight.common;
 
 import chefmooon.ubesdelight.common.block.entity.BakingMatBlockEntity;
-import chefmooon.ubesdelight.common.block.entity.dispenser.BakingMatDispenseBehavior;
-import chefmooon.ubesdelight.common.block.entity.dispenser.BaseLeafFeastDispenseBehavior;
-import chefmooon.ubesdelight.common.block.entity.dispenser.DrinkableFeastDispenseBehavior;
 import chefmooon.ubesdelight.common.crafting.condition.UDCrateEnabledCondition;
 import chefmooon.ubesdelight.common.registry.UbesDelightItems;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
@@ -17,19 +14,11 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 
 public class CommonSetup {
     public static void init() {
-        registerDispenserBehaviors();
-        registerItemSetAdditions();
         registerCompostables();
 
         BakingMatBlockEntity.init();
 
         ResourceConditions.register(UDCrateEnabledCondition.TYPE);
-    }
-
-    public static void registerDispenserBehaviors() {
-        DrinkableFeastDispenseBehavior.register();
-        BakingMatDispenseBehavior.register();
-        BaseLeafFeastDispenseBehavior.register();
     }
 
     public static void registerCompostables() {
@@ -84,14 +73,5 @@ public class CommonSetup {
                         new Compostable(compostingResourceKey));
             });
         });
-    }
-
-    public static void registerItemSetAdditions() {
-//        HashMap<Item, Integer> foodPoints = new HashMap<>(Villager.FOOD_POINTS);
-//        foodPoints.put(UbesDelightItems.UBE.get(), 1);
-//        foodPoints.put(UbesDelightItems.GARLIC.get(), 1);
-//        foodPoints.put(UbesDelightItems.GINGER.get(), 1);
-//        foodPoints.put(UbesDelightItems.LEMONGRASS.get(), 1);
-//        Villager.FOOD_POINTS = foodPoints;
     }
 }

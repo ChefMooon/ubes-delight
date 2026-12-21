@@ -16,7 +16,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -38,16 +38,16 @@ public class UbesDelightBlocks {
     public static final Supplier<Block> KALAN = registerBlock(UDBlockItemIds.KALAN,
             KalanBlock::new, Block.Properties.ofFullCopy(Blocks.BRICKS).lightLevel(UbesDelightBlocks.litBlockEmission(13)));
     public static final Supplier<Block> BAKING_MAT_BAMBOO = registerBlock(UDBlockItemIds.BAKING_MAT_BAMBOO,
-            BakingMatBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()).strength(1.0f).sound(SoundType.BAMBOO));
+            BakingMatBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()).strength(1.0f).sound(BlockSoundSets.BAMBOO));
 
     public static final Supplier<Block> UBE_CRATE = registerBlock(UDBlockItemIds.UBE_CRATE,
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
     public static final Supplier<Block> GARLIC_CRATE = registerBlock(UDBlockItemIds.GARLIC_CRATE,
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
     public static final Supplier<Block> GINGER_CRATE = registerBlock(UDBlockItemIds.GINGER_CRATE,
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
     public static final Supplier<Block> LEMONGRASS_CRATE = registerBlock(UDBlockItemIds.LEMONGRASS_CRATE,
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
 
     public static final Supplier<Block> WILD_UBE = registerBlock(UDBlockItemIds.WILD_UBE,
             (properties) -> new WildCropBlock(MobEffects.NIGHT_VISION, 6, properties), Block.Properties.ofFullCopy(Blocks.TALL_GRASS));
@@ -77,14 +77,14 @@ public class UbesDelightBlocks {
                     .randomTicks()
                     .instabreak()
                     .strength(0.2F)
-                    .sound(SoundType.CROP)
+                    .sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.PUSH_PULL));
     public static final Supplier<Block> LEMONGRASS_LEAF_CROP = registerBlock(UDBlockIds.LEMONGRASS_LEAF_CROP,
             LemongrassLeafCropBlock::new, BlockBehaviour.Properties.of()
                     .noCollision()
                     .randomTicks()
                     .instabreak()
-                    .sound(SoundType.CROP)
+                    .sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.PUSH_PULL));
 
     public static final Supplier<Block> GLASS_CUP_HALO_HALO = registerBlock(UDBlockItemIds.GLASS_CUP_HALO_HALO,
@@ -97,38 +97,38 @@ public class UbesDelightBlocks {
     public static final Supplier<Block> LECHE_FLAN_FEAST = registerBlock(UDBlockItemIds.LECHE_FLAN_FEAST,
             (properties) -> new LecheFlanFeastBlock(() -> UbesDelightItems.LECHE_FLAN.get(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE));
     public static final Supplier<Block> HALO_HALO_FEAST = registerBlock(UDBlockItemIds.HALO_HALO_FEAST,
-            (properties) -> new HaloHaloFeastBlock(() -> UbesDelightItems.HALO_HALO.get(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(2.0f).sound(SoundType.GLASS).lightLevel(value -> 10));
+            (properties) -> new HaloHaloFeastBlock(() -> UbesDelightItems.HALO_HALO.get(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(2.0f).sound(BlockSoundSets.GLASS).lightLevel(value -> 10));
     public static final Supplier<Block> MILK_TEA_UBE_FEAST = registerBlock(UDBlockItemIds.MILK_TEA_UBE_FEAST,
-            (properties) -> new DrinkableFeastBlock(() -> UbesDelightItems.MILK_TEA_UBE.get(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(2.0f).sound(SoundType.GLASS));
+            (properties) -> new DrinkableFeastBlock(() -> UbesDelightItems.MILK_TEA_UBE.get(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(2.0f).sound(BlockSoundSets.GLASS));
 
     public static final Supplier<Block> LEAF_FEAST = registerBlock(UDBlockItemIds.LEAF_FEAST,
-            BaseLeafFeastBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            BaseLeafFeastBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
     public static final Supplier<Block> UNIVERSAL_LEAF_FEAST = registerBlock(UDBlockIds.UNIVERSAL_LEAF_FEAST,
-            UniversalLeafFeastBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            UniversalLeafFeastBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
     public static final Supplier<Block> LUMPIA_FEAST = registerBlock(UDBlockItemIds.LUMPIA_FEAST,
-            (properties) -> new LumpiaLeafFeastBlock(() -> UbesDelightItems.LUMPIA.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new LumpiaLeafFeastBlock(() -> UbesDelightItems.LUMPIA.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
 
     public static final Supplier<Block> LEAF_FEAST_ENSAYMADA = registerBlock(UDBlockItemIds.LEAF_FEAST_ENSAYMADA,
-            (properties) -> new EnsaymadaLeafFeastBlock(() -> UbesDelightItems.ENSAYMADA.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new EnsaymadaLeafFeastBlock(() -> UbesDelightItems.ENSAYMADA.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
     public static final Supplier<Block> LEAF_FEAST_ENSAYMADA_UBE = registerBlock(UDBlockItemIds.LEAF_FEAST_ENSAYMADA_UBE,
-            (properties) -> new EnsaymadaLeafFeastBlock(() -> UbesDelightItems.ENSAYMADA_UBE.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new EnsaymadaLeafFeastBlock(() -> UbesDelightItems.ENSAYMADA_UBE.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
 
     public static final Supplier<Block> LEAF_FEAST_PANDESAL = registerBlock(UDBlockItemIds.LEAF_FEAST_PANDESAL,
-            (properties) -> new PandesalLeafFeastBlock(() -> UbesDelightItems.PANDESAL.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new PandesalLeafFeastBlock(() -> UbesDelightItems.PANDESAL.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
     public static final Supplier<Block> LEAF_FEAST_PANDESAL_UBE = registerBlock(UDBlockItemIds.LEAF_FEAST_PANDESAL_UBE,
-            (properties) -> new PandesalLeafFeastBlock(() -> UbesDelightItems.PANDESAL_UBE.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new PandesalLeafFeastBlock(() -> UbesDelightItems.PANDESAL_UBE.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
 
     public static final Supplier<Block> LEAF_FEAST_HOPIA_MUNGGO = registerBlock(UDBlockItemIds.LEAF_FEAST_HOPIA_MUNGGO,
-            (properties) -> new HopiaLeafFeastBlock(() -> UbesDelightItems.HOPIA_MUNGGO.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new HopiaLeafFeastBlock(() -> UbesDelightItems.HOPIA_MUNGGO.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
     public static final Supplier<Block> LEAF_FEAST_HOPIA_UBE = registerBlock(UDBlockItemIds.LEAF_FEAST_HOPIA_UBE,
-            (properties) -> new HopiaLeafFeastBlock(() -> UbesDelightItems.HOPIA_UBE.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new HopiaLeafFeastBlock(() -> UbesDelightItems.HOPIA_UBE.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
 
     public static final Supplier<Block> LEAF_FEAST_COOKED_RICE = registerBlock(UDBlockItemIds.LEAF_FEAST_COOKED_RICE,
-            (properties) -> new RiceLeafFeastBlock(() -> BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath("farmersdelight", "cooked_rice")).get().value(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new RiceLeafFeastBlock(() -> BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath("farmersdelight", "cooked_rice")).get().value(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
     public static final Supplier<Block> LEAF_FEAST_FRIED_RICE = registerBlock(UDBlockItemIds.LEAF_FEAST_FRIED_RICE,
-            (properties) -> new RiceLeafFeastBlock(() -> BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath("farmersdelight", "fried_rice")).get().value(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new RiceLeafFeastBlock(() -> BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath("farmersdelight", "fried_rice")).get().value(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
     public static final Supplier<Block> LEAF_FEAST_SINANGAG = registerBlock(UDBlockItemIds.LEAF_FEAST_SINANGAG,
-            (properties) -> new RiceLeafFeastBlock(() -> UbesDelightItems.SINANGAG.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.AZALEA).pushReaction(PushReaction.POPPED));
+            (properties) -> new RiceLeafFeastBlock(() -> UbesDelightItems.SINANGAG.get(), properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED));
 
     private static Supplier<Block> registerBlock(final ResourceKey<Block> key, final Function<BlockBehaviour.Properties, Block> function, final BlockBehaviour.Properties properties) {
         return registerBlock(key.identifier(), function, properties);

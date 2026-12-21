@@ -87,7 +87,7 @@ public class SimpleLeafFeastBlock extends BaseLeafFeastBlock {
                 if (state.getValue(LEAF_FEAST_TYPE).getId() == 1 || state.getValue(LEAF_FEAST_TYPE).getId() == 3) {
                     if (servings >= 3) return InteractionResult.FAIL;
                 }
-                level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3);
+                if (!level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3)) return InteractionResult.FAIL;
                 if (!player.getAbilities().instabuild) {
                     ItemStack itemStack = heldItem.split(1);
                     ItemStack container = ItemStackUtil.getContainer(itemStack);
@@ -126,7 +126,7 @@ public class SimpleLeafFeastBlock extends BaseLeafFeastBlock {
         int servings = state.getValue(SERVINGS);
 
         if (servings < MAX_SERVINGS) {
-            level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3);
+            if (!level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3)) return false;
             playAddSound(level, pos);
             return true;
         }
@@ -141,29 +141,35 @@ public class SimpleLeafFeastBlock extends BaseLeafFeastBlock {
 
         if (servings >= 1) {
             if (player.isShiftKeyDown() && heldItem.isEmpty() && player.canEat(itemStack.get(DataComponents.FOOD).canAlwaysEat())) {
+                InteractionResult result = removeServing(state, level, pos, servings);
+                if (result != InteractionResult.SUCCESS) return result;
                 tryEat(itemStack, level, pos, player);
-                return removeServing(state, level, pos, servings);
+                return result;
             } else {
                 if (!container.isEmpty()) {
                     if (!container.is(player.getItemInHand(hand).getItem())) {
                         player.sendOverlayMessage(TextUtils.getTranslatable("container.bowl"));
                         return InteractionResult.PASS;
                     } else {
+                        InteractionResult result = removeServing(state, level, pos, servings);
+                        if (result != InteractionResult.SUCCESS) return result;
                         if (!player.isCreative()) heldItem.split(1);
                         if (!player.getInventory().add(itemStack)) {
                             player.drop(itemStack, false, Prediction.PREDICTED);
                         }
-                        return removeServing(state, level, pos, servings);
+                        return result;
                     }
                 } else if (container.isEmpty() && !heldItem.isEmpty()) {
                     return InteractionResult.PASS;
                 } else if (heldItem.isEmpty()) {
+                    InteractionResult result = removeServing(state, level, pos, servings);
+                    if (result != InteractionResult.SUCCESS) return result;
                     if (!player.isCreative()) {
                         if (!player.getInventory().add(itemStack)) {
                             player.drop(itemStack, false, Prediction.PREDICTED);
                         }
                     }
-                    return removeServing(state, level, pos, servings);
+                    return result;
                 }
             }
         }
@@ -174,10 +180,10 @@ public class SimpleLeafFeastBlock extends BaseLeafFeastBlock {
     private InteractionResult removeServing(BlockState state, Level level, BlockPos pos, int servings) {
         if (servings >= 1) {
             if (servings > 1) {
-                level.setBlock(pos, state.setValue(SERVINGS, servings - 1), 3);
+                if (!level.setBlock(pos, state.setValue(SERVINGS, servings - 1), 3)) return InteractionResult.FAIL;
             } else {
                 Block block = UbesDelightBlocks.LEAF_FEAST.get();
-                level.setBlock(pos, getTransformState(block, state), 3);
+                if (!level.setBlock(pos, getTransformState(block, state), 3)) return InteractionResult.FAIL;
                 level.updateNeighbourForOutputSignal(pos, block);
             }
             playRemoveSound(level, pos);

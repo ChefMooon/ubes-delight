@@ -4,43 +4,37 @@ import chefmooon.ubesdelight.common.block.leaf_feast.base.BaseLeafFeastBlock;
 import chefmooon.ubesdelight.common.block.leaf_feast.base.LargeLeafFeastBlock;
 import chefmooon.ubesdelight.common.block.leaf_feast.base.SimpleLeafFeastBlock;
 import chefmooon.ubesdelight.common.core.LeafFeastTypes;
-import chefmooon.ubesdelight.common.registry.UbesDelightItems;
 import chefmooon.ubesdelight.common.utility.ItemStackUtil;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import vectorwing.farmersdelight.common.registry.ModItems;
 
-public class BaseLeafFeastDispenseBehavior extends OptionalDispenseItemBehavior {
+public class BaseLeafFeastDispenseBehavior implements DispenseBehavior {
+    public static final BaseLeafFeastDispenseBehavior INSTANCE = new BaseLeafFeastDispenseBehavior();
 
-    public BaseLeafFeastDispenseBehavior() {
+    @Override
+    public DispenseResult execute(BlockSource source, ItemStack stack) {
+        BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+        if (!tryAddServing(source.level(), stack, pos)) {
+            return DispenseResult.failure();
+        }
+        ItemStack remainder = ItemStackUtil.getContainer(stack);
+        stack.shrink(1);
+        if (!remainder.isEmpty()) {
+            DropItemDispenseBehavior.spawnItem(source, remainder);
+        }
+        return DispenseResult.success(stack);
     }
 
-    protected ItemStack execute(BlockSource source, ItemStack stack) {
-        ServerLevel serverLevel = source.level();
-        if (!serverLevel.isClientSide()) {
-            Direction direction = source.state().getValue(DispenserBlock.FACING);
-            Position position = DispenserBlock.getDispensePosition(source);
-            BlockPos blockPos = source.pos().relative(direction);
-            this.setSuccess(tryAddServing(serverLevel, stack, blockPos));
-            ItemStack itemStack = stack.split(1);
-            playSound(source);
-            if (this.isSuccess()) {
-                ItemStack container = ItemStackUtil.getContainer(itemStack);
-                if (!container.isEmpty()) {
-                    spawnItem(source.level(), container, 6, direction, position);
-                }
-            } else {
-                spawnItem(source.level(), itemStack, 6, direction, position);
-            }
-        }
-        return stack;
+    @Override
+    public MapCodec<? extends DispenseBehavior> codec() {
+        return MapCodec.unit(INSTANCE);
     }
 
     public static boolean tryAddServing(ServerLevel level, ItemStack item, BlockPos pos) {
@@ -66,18 +60,5 @@ public class BaseLeafFeastDispenseBehavior extends OptionalDispenseItemBehavior 
         }
 
         return false;
-    }
-
-    public static void register() {
-        DispenserBlock.registerBehavior(UbesDelightItems.ENSAYMADA.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(UbesDelightItems.ENSAYMADA_UBE.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(UbesDelightItems.PANDESAL.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(UbesDelightItems.PANDESAL_UBE.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(UbesDelightItems.HOPIA_MUNGGO.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(UbesDelightItems.HOPIA_UBE.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(UbesDelightItems.LUMPIA.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(ModItems.COOKED_RICE.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(ModItems.FRIED_RICE.get(), new BaseLeafFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(UbesDelightItems.SINANGAG.get(), new BaseLeafFeastDispenseBehavior());
     }
 }

@@ -125,8 +125,10 @@ public class GlassCupBlock extends Block {
 
         if (servings < MAX_SERVINGS) {
             ItemStack heldItem = player.getItemInHand(hand);
-            level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3);
-            level.playSound(player, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 0.8F, 0.6F);
+            if (!level.setBlock(pos, state.setValue(SERVINGS, servings + 1), 3)) {
+                return InteractionResult.PASS;
+            }
+            level.playSound(player, pos, SoundEvents.GLASS.placeSound().get(), SoundSource.BLOCKS, 0.8F, 0.6F);
             if (!player.isCreative()) {
                 heldItem.shrink(1);
             }
@@ -142,7 +144,7 @@ public class GlassCupBlock extends Block {
 
         if (servings == 0) {
             level.removeBlock(pos, false);
-            level.playSound(player, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
+            level.playSound(player, pos, SoundEvents.GLASS.placeSound().get(), SoundSource.BLOCKS, 0.8F, 0.8F);
             if (!player.isCreative()) {
                 if (!player.getInventory().add(servingItem)) {
                     player.drop(servingItem, false, Prediction.PREDICTED);
@@ -150,8 +152,8 @@ public class GlassCupBlock extends Block {
             }
             return InteractionResult.SUCCESS;
         } else if (servings > 0) {
-            level.setBlock(pos, state.setValue(SERVINGS, servings - 1), 3);
-            level.playSound(player, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
+            if (!level.setBlock(pos, state.setValue(SERVINGS, servings - 1), 3)) return InteractionResult.FAIL;
+            level.playSound(player, pos, SoundEvents.GLASS.placeSound().get(), SoundSource.BLOCKS, 0.8F, 0.8F);
             if (!player.isCreative()) {
                 if (!player.getInventory().add(servingItem)) {
                     player.drop(servingItem, false, Prediction.PREDICTED);

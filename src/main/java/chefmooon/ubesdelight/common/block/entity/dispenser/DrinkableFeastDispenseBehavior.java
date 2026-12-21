@@ -1,39 +1,40 @@
 package chefmooon.ubesdelight.common.block.entity.dispenser;
 
-import chefmooon.ubesdelight.common.registry.UbesDelightItems;
 import chefmooon.ubesdelight.common.block.DrinkableFeastBlock;
+import chefmooon.ubesdelight.common.utility.ItemStackUtil;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class DrinkableFeastDispenseBehavior extends OptionalDispenseItemBehavior {
-    public DrinkableFeastDispenseBehavior() {
+public class DrinkableFeastDispenseBehavior implements DispenseBehavior {
+    public static final DrinkableFeastDispenseBehavior INSTANCE = new DrinkableFeastDispenseBehavior();
+    public static final MapCodec<DrinkableFeastDispenseBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
+
+    @Override
+    public DispenseResult execute(BlockSource source, ItemStack stack) {
+        BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+        if (!tryAddDrinkableFeast(source.level(), stack, pos)) {
+            return DispenseResult.failure();
+        }
+        ItemStack remainder = ItemStackUtil.getContainer(stack);
+        stack.shrink(1);
+        if (!remainder.isEmpty()) {
+            DropItemDispenseBehavior.spawnItem(source, remainder);
+        }
+        return DispenseResult.success(stack);
     }
 
-    protected ItemStack execute(BlockSource source, ItemStack stack) {
-        ServerLevel serverLevel = source.level();
-        if (!serverLevel.isClientSide()) {
-            Direction direction = source.state().getValue(DispenserBlock.FACING);
-            Position position = DispenserBlock.getDispensePosition(source);
-            BlockPos blockPos = source.pos().relative(direction);
-            this.setSuccess(tryAddDrinkableFeast(serverLevel, stack, blockPos));
-            ItemStack itemStack = stack.split(1);
-            playSound(source);
-            if (this.isSuccess()) {
-                spawnItem(source.level(), new ItemStack(Items.GLASS_BOTTLE), 6, direction, position);
-            } else {
-                spawnItem(source.level(), itemStack, 6, direction, position);
-            }
-        }
-        return stack;
+    @Override
+    public MapCodec<? extends DispenseBehavior> codec() {
+        return MAP_CODEC;
     }
+
     public static boolean tryAddDrinkableFeast(ServerLevel level, ItemStack item, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof DrinkableFeastBlock drinkableFeastBlock) {
@@ -44,10 +45,5 @@ public class DrinkableFeastDispenseBehavior extends OptionalDispenseItemBehavior
             }
         }
         return false;
-    }
-
-    public static void register() {
-        DispenserBlock.registerBehavior(UbesDelightItems.HALO_HALO.get(), new DrinkableFeastDispenseBehavior());
-        DispenserBlock.registerBehavior(UbesDelightItems.MILK_TEA_UBE.get(), new DrinkableFeastDispenseBehavior());
     }
 }

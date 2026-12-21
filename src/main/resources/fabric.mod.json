@@ -37,10 +37,10 @@
   ],
   "accessWidener": "ubesdelight.classtweaker",
   "depends": {
-    "fabricloader": ">=0.19",
+    "fabricloader": ">=0.19.5",
     "fabric-api": "*",
     "minecraft": ">=${minecraft_min_version} <=${minecraft_max_version}",
-    "farmersdelight": ">=26.3-3.6.21+refabricated"
+    "farmersdelight": ">=26.4-3.6.31+refabricated"
   },
   "conflicts": {
     "rrv": "<8.0.0"

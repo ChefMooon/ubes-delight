@@ -6,7 +6,6 @@ import chefmooon.ubesdelight.common.references.UDBlockItemIds;
 import chefmooon.ubesdelight.common.references.UDItemIds;
 import chefmooon.ubesdelight.common.utility.RegistrationUtils;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -37,15 +36,17 @@ public class UbesDelightItems {
     }
 
     public static Item.Properties rollingPinItem(ToolMaterial toolMaterial) {
-        HolderGetter<Block> holderGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
         return new Item.Properties()
                 .durability(toolMaterial.durability())
                 .repairable(toolMaterial.repairItems())
                 .enchantable(toolMaterial.enchantmentValue())
                 .attributes(RollingPinItem.createAttributes(toolMaterial, 1.0F, -2.0F))
-                .component(DataComponents.TOOL, new Tool(
-                        List.of(Tool.Rule.deniesDrops(holderGetter.getOrThrow(toolMaterial.incorrectBlocksForDrops()))), 1.0F, 1, false))
-                .component(DataComponents.WEAPON, new Weapon(1));
+                .delayedComponent(DataComponents.TOOL, (holderGetter) -> new Tool(
+                        List.of(
+                                Tool.Rule.deniesDrops(holderGetter.getOrThrow(toolMaterial.incorrectBlocksForDrops()))
+                        ), 1.0F, 1, false))
+                .component(DataComponents.WEAPON, new Weapon(1))
+                .dispensed(UDDispenseBehaviors.BAKING_MAT);
     }
 
     public static Item.Properties noStack() {
@@ -88,7 +89,8 @@ public class UbesDelightItems {
     public static Item.Properties drinkItem(FoodProperties food, @Nullable Consumable consumable) {
         return new Item.Properties().food(food)
                 .component(DataComponents.CONSUMABLE, consumable != null ? consumable : Consumables.DEFAULT_FOOD)
-                .craftRemainder(Items.GLASS_BOTTLE).stacksTo(16);
+                .craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                .dispensed(UDDispenseBehaviors.DRINKABLE_FEAST);
     }
 
     public static final Supplier<Item> KALAN = registerBlockWithTab(UDBlockItemIds.KALAN, UbesDelightBlockItem::new,

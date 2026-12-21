@@ -105,7 +105,7 @@ public class UbesDelightCakeBlock extends Block {
             level.removeBlock(pos, false);
             level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
         }
-        level. playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.8F, 0.8F);
+        level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.8F, 0.8F);
 
         return InteractionResult.SUCCESS;
     }
@@ -120,7 +120,7 @@ public class UbesDelightCakeBlock extends Block {
             level.gameEvent(null, GameEvent.BLOCK_DESTROY, pos);
         }
         Block.popResource(level, pos, getCakeSliceStack());
-        level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 0.8f, 0.8f);
+        level.playSound(null, pos, SoundEvents.WOOL.breakSound().get(), SoundSource.BLOCKS, 0.8f, 0.8f);
 
         return InteractionResult.SUCCESS;
     }

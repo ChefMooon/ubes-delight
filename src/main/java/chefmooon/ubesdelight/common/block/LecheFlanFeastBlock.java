@@ -118,7 +118,7 @@ public class LecheFlanFeastBlock extends Block {
             level.gameEvent(null, GameEvent.BLOCK_DESTROY, pos);
         }
         Block.popResource(level, pos, getCakeSliceStack());
-        level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 0.8f, 0.8f);
+        level.playSound(null, pos, SoundEvents.WOOL.breakSound().get(), SoundSource.BLOCKS, 0.8f, 0.8f);
 
         return InteractionResult.SUCCESS;
     }

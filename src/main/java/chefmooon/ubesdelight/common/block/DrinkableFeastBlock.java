@@ -18,7 +18,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -41,7 +41,7 @@ public class DrinkableFeastBlock extends Block {
     private final ParticleOptions particleData;
 
     public DrinkableFeastBlock(Supplier<Item> servingItem) {
-        this(servingItem, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(2.0f).sound(SoundType.GLASS));
+        this(servingItem, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(2.0f).sound(BlockSoundSets.GLASS));
     }
 
     public DrinkableFeastBlock(Supplier<Item> servingItem, Properties properties) {
@@ -109,7 +109,7 @@ public class DrinkableFeastBlock extends Block {
             ItemStack serving = getServingItem(state);
             ItemStack heldItem = player.getItemInHand(hand);
             if (heldItem.is(Items.GLASS_BOTTLE)) {
-                world.setBlock(pos, state.setValue(getServingsProperty(), servings - 1), 3);
+                if (!world.setBlock(pos, state.setValue(getServingsProperty(), servings - 1), 3)) return InteractionResult.FAIL;
                 world.playSound(null, pos, UbesDelightSounds.BLOCK_DRINKABLE_FEAST_REMOVE.get(), SoundSource.PLAYERS, 0.8F, 0.8F);
                 if (!player.isCreative()) {
                     heldItem.shrink(1);
@@ -132,7 +132,7 @@ public class DrinkableFeastBlock extends Block {
         if (servings < MAX_SERVINGS) {
             ItemStack heldItem = player.getItemInHand(hand);
             ItemStack container = new ItemStack(Items.GLASS_BOTTLE);
-            world.setBlock(pos, state.setValue(getServingsProperty(), servings + 1), 3);
+            if (!world.setBlock(pos, state.setValue(getServingsProperty(), servings + 1), 3)) return InteractionResult.FAIL;
             world.playSound(null, pos, UbesDelightSounds.BLOCK_DRINKABLE_FEAST_ADD.get(), SoundSource.PLAYERS, 0.8F, 0.8F);
             if (!player.isCreative()) {
                 heldItem.shrink(1);
@@ -150,8 +150,8 @@ public class DrinkableFeastBlock extends Block {
         int servings = state.getValue(getServingsProperty());
 
         if (servings < MAX_SERVINGS) {
-            world.setBlock(pos, state.setValue(getServingsProperty(), servings + 1), 3);
-            world.playSound(null, pos, UbesDelightSounds.BLOCK_DRINKABLE_FEAST_REMOVE.get(), SoundSource.PLAYERS, 0.8F, 0.8F);
+            if (!world.setBlock(pos, state.setValue(getServingsProperty(), servings + 1), 3)) return false;
+            world.playSound(null, pos, UbesDelightSounds.BLOCK_DRINKABLE_FEAST_ADD.get(), SoundSource.PLAYERS, 0.8F, 0.8F);
 
             return true;
         }
