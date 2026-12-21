@@ -150,7 +150,7 @@ public class DrinkableFeastBlock extends Block {
 
         if (servings < MAX_SERVINGS) {
             world.setBlock(pos, state.setValue(getServingsProperty(), servings + 1), 3);
-            world.playSound(null, pos, UbesDelightSounds.BLOCK_DRINKABLE_FEAST_REMOVE.get(), SoundSource.PLAYERS, 0.8F, 0.8F);
+            world.playSound(null, pos, UbesDelightSounds.BLOCK_DRINKABLE_FEAST_ADD.get(), SoundSource.PLAYERS, 0.8F, 0.8F);
 
             return true;
         }
