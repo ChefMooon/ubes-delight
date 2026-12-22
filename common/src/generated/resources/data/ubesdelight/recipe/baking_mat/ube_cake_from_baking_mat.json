@@ -2,7 +2,7 @@
   "type": "ubesdelight:baking_mat",
   "ingredients": [
     {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     },
     {
       "tag": "c:tea_ingredients/sweet/weak"
@@ -23,10 +23,10 @@
       "tag": "c:drinks/milk"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     }
   ],
   "processing_stages": [],

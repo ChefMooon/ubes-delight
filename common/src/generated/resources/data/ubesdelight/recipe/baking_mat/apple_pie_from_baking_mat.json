@@ -11,16 +11,16 @@
       "item": "minecraft:apple"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     },
     {
       "item": "farmersdelight:pie_crust"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     },
     {
       "tag": "c:tea_ingredients/sweet/weak"

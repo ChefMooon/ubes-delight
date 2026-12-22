@@ -11,10 +11,10 @@
       "item": "minecraft:ghast_tear"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     }
   ],
   "processing_stages": [],

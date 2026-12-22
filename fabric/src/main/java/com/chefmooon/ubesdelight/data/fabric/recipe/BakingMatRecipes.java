@@ -34,7 +34,7 @@ public class BakingMatRecipes {
         // Ube's Delight Recipe's
         // Ginger Cookie
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(CommonTags.C_CROPS_GINGER), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(CommonTags.C_CROPS_GINGER), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         UbesDelightItemsImpl.COOKIE_GINGER, 8
@@ -44,7 +44,7 @@ public class BakingMatRecipes {
 
         // Ube Cookie
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(CommonTags.C_CROPS_UBE), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(CommonTags.C_CROPS_UBE), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         UbesDelightItemsImpl.COOKIE_UBE, 8
@@ -54,9 +54,9 @@ public class BakingMatRecipes {
 
         // Ube Cake
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.EGG), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK),
+                nonNullList(Ingredient.of(CommonTags.C_EGGS), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK),
                                 Ingredient.of(ConventionalItemTags.MILK_DRINKS), Ingredient.of(CommonTags.C_CROPS_UBE), Ingredient.of(ConventionalItemTags.MILK_DRINKS),
-                                Ingredient.of(ConventionalItemTags.MILK_DRINKS), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                                Ingredient.of(ConventionalItemTags.MILK_DRINKS), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         UbesDelightItemsImpl.UBE_CAKE
@@ -193,7 +193,7 @@ public class BakingMatRecipes {
         // Vanilla Recipe's
         // Bread
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         Items.BREAD
@@ -203,7 +203,7 @@ public class BakingMatRecipes {
 
         // Cookie
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.COCOA_BEANS), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(Items.COCOA_BEANS), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         Items.COOKIE, 8
@@ -213,7 +213,7 @@ public class BakingMatRecipes {
 
         // Pumpkin Pie
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.PUMPKIN), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), Ingredient.of(Items.EGG)),
+                nonNullList(Ingredient.of(Items.PUMPKIN), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), Ingredient.of(CommonTags.C_EGGS)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         Items.PUMPKIN_PIE
@@ -223,9 +223,9 @@ public class BakingMatRecipes {
 
         // Cake
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.EGG), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK),
-                                Ingredient.of(ConventionalItemTags.MILK_DRINKS), Ingredient.of(Items.WHEAT), Ingredient.of(ConventionalItemTags.MILK_DRINKS),
-                                Ingredient.of(ConventionalItemTags.MILK_DRINKS), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(CommonTags.C_EGGS), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK),
+                                Ingredient.of(ConventionalItemTags.MILK_DRINKS), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(ConventionalItemTags.MILK_DRINKS),
+                                Ingredient.of(ConventionalItemTags.MILK_DRINKS), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         Items.CAKE
@@ -237,7 +237,7 @@ public class BakingMatRecipes {
 
         // Wheat Dough (Egg)
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.EGG), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(CommonTags.C_EGGS), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         WHEAT_DOUGH, 3
@@ -247,7 +247,7 @@ public class BakingMatRecipes {
 
         // Wheat Dough (Water Bucket)
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.WATER_BUCKET), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(Items.WATER_BUCKET), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         WHEAT_DOUGH, 3
@@ -257,7 +257,7 @@ public class BakingMatRecipes {
 
         // Raw Pasta (Egg)
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.EGG), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(CommonTags.C_EGGS), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         RAW_PASTA
@@ -267,8 +267,8 @@ public class BakingMatRecipes {
 
         // Raw Pasta (Water Bucket)
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.WATER_BUCKET), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT),
-                                Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(Items.WATER_BUCKET), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT),
+                                Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         RAW_PASTA, 2
@@ -278,7 +278,7 @@ public class BakingMatRecipes {
 
         // Sweet Berry Cookie
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.SWEET_BERRIES), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(Items.SWEET_BERRIES), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         SWEET_BERRY_COOKIE, 8
@@ -288,7 +288,7 @@ public class BakingMatRecipes {
 
         //Honey Cookie
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.HONEY_BOTTLE), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT)),
+                nonNullList(Ingredient.of(Items.HONEY_BOTTLE), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         HONEY_COOKIE, 8
@@ -298,7 +298,7 @@ public class BakingMatRecipes {
 
         //Pie Crust
         BakingMatRecipeJsonBuilder.create(
-                nonNullList(Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT), Ingredient.of(Items.WHEAT), Ingredient.of(ConventionalItemTags.MILK_DRINKS)),
+                nonNullList(Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(ConventionalItemTags.MILK_DRINKS)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         PIE_CRUST
@@ -309,8 +309,8 @@ public class BakingMatRecipes {
         //Apple Pie
         BakingMatRecipeJsonBuilder.create(
                 nonNullList(Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE),
-                                Ingredient.of(Items.WHEAT), Ingredient.of(PIE_CRUST), Ingredient.of(Items.WHEAT),
-                                Ingredient.of(Items.WHEAT), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK)),
+                                Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(PIE_CRUST), Ingredient.of(CommonTags.C_CROPS_WHEAT),
+                                Ingredient.of(CommonTags.C_CROPS_WHEAT), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK)),
                         null,
                         Ingredient.of(CommonTags.C_TOOLS_ROLLING_PIN),
                         APPLE_PIE

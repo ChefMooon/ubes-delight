@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "A": {
-      "item": "minecraft:stick"
+      "tag": "c:rods/wooden"
     },
     "B": {
       "tag": "c:gems/diamond"
