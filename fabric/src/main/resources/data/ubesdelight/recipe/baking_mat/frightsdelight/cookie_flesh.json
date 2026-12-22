@@ -13,10 +13,10 @@
       "item": "minecraft:rotten_flesh"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     },
     {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     }
   ],
   "processing_stages": [],

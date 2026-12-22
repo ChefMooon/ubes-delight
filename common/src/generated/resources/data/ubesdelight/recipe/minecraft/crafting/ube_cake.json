@@ -9,7 +9,7 @@
       "tag": "c:tea_ingredients/sweet/weak"
     },
     "C": {
-      "item": "minecraft:wheat"
+      "tag": "c:crops/wheat"
     },
     "E": {
       "tag": "c:eggs"

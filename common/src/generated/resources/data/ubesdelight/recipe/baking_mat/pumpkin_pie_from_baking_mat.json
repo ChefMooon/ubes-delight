@@ -8,7 +8,7 @@
       "tag": "c:tea_ingredients/sweet/weak"
     },
     {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     }
   ],
   "processing_stages": [],

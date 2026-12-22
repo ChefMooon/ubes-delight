@@ -40,6 +40,8 @@ public class CommonTags {
     public static final TagKey<Item> C_CROPS_CABBAGE = getCommonItemTagKey("crops/cabbage");
     public static final TagKey<Item> C_CROPS_TOMATO = getCommonItemTagKey("crops/tomato");
     public static final TagKey<Item> C_CROPS_RICE = getCommonItemTagKey("crops/rice");
+    public static final TagKey<Item> C_CROPS_WHEAT = getCommonItemTagKey("crops/wheat");
+    public static final TagKey<Item> C_CROPS_BEETROOT = getCommonItemTagKey("crops/beetroot");
 
     public static final TagKey<Item> C_FOOD_WRAPPERS = getCommonItemTagKey("food_wrappers");
     public static final TagKey<Item> C_FOOD_WRAPPERS_LUMPIA_WRAPPER = getCommonItemTagKey("food_wrappers/lumpia_wrapper");
@@ -79,6 +81,8 @@ public class CommonTags {
     public static final TagKey<Item> C_FOODS_COOKIE = getCommonItemTagKey("foods/cookie");
 
     public static final TagKey<Item> C_FOODS_SOUPS = getCommonItemTagKey("foods/soups");
+
+    public static final TagKey<Item> C_RODS_WOODEN = getCommonItemTagKey("rods/wooden");
 
     public static final TagKey<Item> C_INGOTS_IRON = getCommonItemTagKey("ingots/iron");
     public static final TagKey<Item> C_INGOTS_GOLD = getCommonItemTagKey("ingots/gold");

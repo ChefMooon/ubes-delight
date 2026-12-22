@@ -52,7 +52,7 @@ public class CraftingRecipes {
                 .pattern("  A")
                 .pattern(" B ")
                 .pattern("A  ")
-                .define('A', Items.STICK)
+                .define('A', CommonTags.C_RODS_WOODEN)
                 .define('B', ItemTags.FENCES)
                 .unlockedBy(RecipeProvider.getHasName(Items.STICK), RecipeProvider.has(Items.STICK))
                 .save(exporter, suffix(RecipeProvider.getItemName(UbesDelightItemsImpl.ROLLING_PIN_WOOD)));
@@ -61,7 +61,7 @@ public class CraftingRecipes {
                 .pattern("  A")
                 .pattern(" B ")
                 .pattern("A  ")
-                .define('A', Items.STICK)
+                .define('A', CommonTags.C_RODS_WOODEN)
                 .define('B', CommonTags.C_INGOTS_IRON)
                 .unlockedBy(RecipeUtil.hasItemTag(CommonTags.C_INGOTS_IRON), RecipeUtil.getTriggerfromTag(CommonTags.C_INGOTS_IRON))
                 .save(exporter, suffix(RecipeProvider.getItemName(UbesDelightItemsImpl.ROLLING_PIN_IRON)));
@@ -70,7 +70,7 @@ public class CraftingRecipes {
                 .pattern("  A")
                 .pattern(" B ")
                 .pattern("A  ")
-                .define('A', Items.STICK)
+                .define('A', CommonTags.C_RODS_WOODEN)
                 .define('B', CommonTags.C_INGOTS_GOLD)
                 .unlockedBy(RecipeUtil.hasItemTag(CommonTags.C_INGOTS_GOLD), RecipeUtil.getTriggerfromTag(CommonTags.C_INGOTS_GOLD))
                 .save(exporter, suffix(RecipeProvider.getItemName(UbesDelightItemsImpl.ROLLING_PIN_GOLD)));
@@ -79,7 +79,7 @@ public class CraftingRecipes {
                 .pattern("  A")
                 .pattern(" B ")
                 .pattern("A  ")
-                .define('A', Items.STICK)
+                .define('A', CommonTags.C_RODS_WOODEN)
                 .define('B', CommonTags.C_GEMS_DIAMOND)
                 .unlockedBy(RecipeUtil.hasItemTag(CommonTags.C_GEMS_DIAMOND), RecipeUtil.getTriggerfromTag(CommonTags.C_GEMS_DIAMOND))
                 .save(exporter, suffix(RecipeProvider.getItemName(UbesDelightItemsImpl.ROLLING_PIN_DIAMOND)));
@@ -184,13 +184,13 @@ public class CraftingRecipes {
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, UbesDelightItemsImpl.COOKIE_GINGER, 8)
                 .requires(CommonTags.C_CROPS_GINGER)
-                .requires(Items.WHEAT, 2)
+                .requires(Ingredient.of(CommonTags.C_CROPS_WHEAT), 2)
                 .unlockedBy(RecipeUtil.hasAny(), RecipeProvider.has(UbesDelightItemsImpl.GINGER))
                 .save(exporter, suffix(RecipeProvider.getItemName(UbesDelightItemsImpl.COOKIE_GINGER)));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, UbesDelightItemsImpl.COOKIE_UBE, 8)
                 .requires(CommonTags.C_CROPS_UBE)
-                .requires(Items.WHEAT, 2)
+                .requires(Ingredient.of(CommonTags.C_CROPS_WHEAT), 2)
                 .unlockedBy(RecipeUtil.hasAny(), RecipeProvider.has(UbesDelightItemsImpl.UBE))
                 .save(exporter, suffix(RecipeProvider.getItemName(UbesDelightItemsImpl.COOKIE_UBE)));
 
@@ -245,7 +245,7 @@ public class CraftingRecipes {
                 .pattern("CFC")
                 .define('A', ConventionalItemTags.MILK_DRINKS)
                 .define('B', CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK)
-                .define('C', Items.WHEAT)
+                .define('C', CommonTags.C_CROPS_WHEAT)
                 .define('E', CommonTags.C_EGGS)
                 .define('F', CommonTags.C_CROPS_UBE)
                 .unlockedBy(RecipeProvider.getHasName(Items.EGG), RecipeProvider.has(Items.EGG))

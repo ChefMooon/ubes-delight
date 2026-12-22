@@ -151,7 +151,7 @@ public class CookingRecipes {
                         nonNullList(Ingredient.of(CommonTags.C_FOODS_RAW_PORK),
                                 Ingredient.of(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK),
                                 Ingredient.of(CommonTags.C_CROPS_GINGER),
-                                Ingredient.of(Items.BEETROOT)))
+                                Ingredient.of(CommonTags.C_CROPS_BEETROOT)))
                 .unlockedBy(RecipeUtil.hasItemTag(CommonTags.C_FOODS_RAW_PORK), RecipeProvider.has(CommonTags.C_FOODS_RAW_PORK))
                 .unlockedBy(RecipeUtil.hasItemTag(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK), RecipeProvider.has(CommonTags.C_TEA_INGREDIENTS_SWEET_WEAK))
                 .unlockedBy(RecipeUtil.hasItemTag(CommonTags.C_CROPS_GINGER), RecipeProvider.has(CommonTags.C_CROPS_GINGER))
