@@ -184,15 +184,13 @@ public class CraftingRecipes {
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, UbesDelightItemsImpl.COOKIE_GINGER, 8)
                 .requires(CommonTags.C_CROPS_GINGER)
-                .requires(Items.WHEAT, 2)
-//                .requires(CommonTags.C_CROPS_WHEAT, 2)
+                .requires(Ingredient.of(CommonTags.C_CROPS_WHEAT), 2)
                 .unlockedBy(RecipeUtil.hasAny(), RecipeProvider.has(UbesDelightItemsImpl.GINGER))
                 .save(exporter, suffix(RecipeProvider.getItemName(UbesDelightItemsImpl.COOKIE_GINGER)));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, UbesDelightItemsImpl.COOKIE_UBE, 8)
                 .requires(CommonTags.C_CROPS_UBE)
-                .requires(Items.WHEAT, 2)
-//                .requires(CommonTags.C_CROPS_WHEAT, 2)
+                .requires(Ingredient.of(CommonTags.C_CROPS_WHEAT), 2)
                 .unlockedBy(RecipeUtil.hasAny(), RecipeProvider.has(UbesDelightItemsImpl.UBE))
                 .save(exporter, suffix(RecipeProvider.getItemName(UbesDelightItemsImpl.COOKIE_UBE)));
 
